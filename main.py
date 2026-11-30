@@ -1,3 +1,18 @@
+"""
+SISTEM ANTREAN KLINIK "HOSPITAL FAMILY"
+Final Project Algorithm and Programming - Kelompok 6
+
+Ide Utama:
+* Nomor REGISTRASI menetukan urutan pemeriksaan. 
+* DAFTAR ULANG (daful) hanya KONFIRMASI KEHADIRAN, tidak menerbitkan nomor baru.
+* Saat giliran pasien tiba tetapi ia belum hadir, pasien digeser 2 posisi ke bawah (contoh: 1, 2, 3, 4, 5 dan 
+pasien 2 belum hadir -> 1, 3, 4, 2, 5)
+* Pasien yang sudah digeser maks_geser kali dan tetap belum hadir dibatalkan.
+"""
+
+from datetime import daterime
+
+
 class Pasien: 
   def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
     self.no_registrasi = no_registrasi
