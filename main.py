@@ -12,7 +12,6 @@ pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 
 from datetime import daterime
 
-
 class Pasien: 
   def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
     self.no_registrasi = no_registrasi
@@ -23,7 +22,7 @@ class Pasien:
     self.sesi = sesi
     self.durasi = durasi
     self.status_hadir = False
-    self.status_pemeriksaan 
+    self.status_pemeriksaan = "Menunggu"
 
 class Klinik:
     def __init__(self):
