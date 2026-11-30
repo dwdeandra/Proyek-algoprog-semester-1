@@ -12,11 +12,11 @@ class Pasien:
 
 class Klinik:
     def __init__(self):
-        self.daftar_pasien = {}
-        self.daftar_antrean = []
-        self.nomor_berikutnya = 1
-        self.pasien_sudah_digeser = set()
-        self.rata_durasi = 15
+      self.daftar_pasien = {}
+      self.daftar_antrean = []
+      self.nomor_berikutnya = 1
+      self.pasien_sudah_digeser = set()
+      self.rata_durasi = 15
 
     # 1. Pendaftaran awal pasien
     def registrasi(self):
