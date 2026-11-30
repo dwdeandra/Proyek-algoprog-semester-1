@@ -261,3 +261,14 @@ while True:
 
     else:
         print("Pilihan tidak valid. Silakan coba lagi.")
+
+# VALIDASI
+def validasi_data_pasien (nama, NIK, telepon):
+    nama = nama.strip()
+
+#insert data
+    match choice:
+        case "1":
+            while True:
+                nama_input = input ("Masukkan nama lengkap anda: ")
+                    continue
