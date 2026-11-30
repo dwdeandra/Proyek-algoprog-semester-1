@@ -10,7 +10,11 @@ pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 * Pasien yang sudah digeser maks_geser kali dan tetap belum hadir dibatalkan.
 """
 
-from datetime import daterime
+from datetime import datetime
+
+Nama_Pasien = ""
+NIK = ""
+Nomor_Telepon = ""
 
 class Pasien: 
   def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
@@ -227,6 +231,7 @@ while True:
     print("   KLINIK RUMAH SEHAT KELUARGA")
     print("       SISTEM ANTREAN")
     print("================================")
+  
     print("1. Pendaftaran Awal")
     print("2. Daftar Ulang (Konfirmasi)")
     print("3. Lihat Daftar Antrean")
@@ -236,6 +241,9 @@ while True:
     print("7. Keluar")
 
     pilihan_menu = input("\nPilih menu (1-7): ")
+    if not (pilihan_menu,isnumeric()):
+      print ("Masukkan angka: )
+      continue
 
     if pilihan_menu == "1":
         klinik.registrasi()
@@ -267,8 +275,34 @@ def validasi_data_pasien (nama, NIK, telepon):
     nama = nama.strip()
 
 #insert data
-    match choice:
-        case "1":
-            while True:
-                nama_input = input ("Masukkan nama lengkap anda: ")
-                    continue
+match pilihan_menu:
+  case "1":
+    while True:
+      nama_input = input ("Masukkan nama lengkap anda: ")
+        continue
+      if not name_input.replace (" ", "").isalpha():
+         continue
+      if not name_input.strip().istitle():
+         continue
+      Nama_Pasien = name_input
+      break
+      
+    while True:
+      NIK_input = input ("Masukkan NIK anda sesuai KTP: )
+        continue
+      if not NIK_input.isnumeric().int(NIK_input):
+        continue
+      if not (NIK_input > 15:)
+        continue
+      NIK = NIK_input
+      break
+      
+    while True:
+      telepon_input = input ("Masukkan nomor telepon aktif: )
+        continue
+        if not len (telepon_input) >= 11 and len (telepon_input) <= 13
+      Nomor_Telepon = telepon_input
+      break
+
+  case "2":
+                   
