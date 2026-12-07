@@ -3,58 +3,89 @@ SISTEM ANTREAN KLINIK "HOSPITAL FAMILY"
 Final Project Algorithm and Programming - Kelompok 6
 
 Ide Utama:
-* Nomor REGISTRASI menetukan urutan pemeriksaan. 
+* Nomor REGISTRASI menentukan urutan pemeriksaan.
 * DAFTAR ULANG (daful) hanya KONFIRMASI KEHADIRAN, tidak menerbitkan nomor baru.
-* Saat giliran pasien tiba tetapi ia belum hadir, pasien digeser 2 posisi ke bawah (contoh: 1, 2, 3, 4, 5 dan 
-pasien 2 belum hadir -> 1, 3, 4, 2, 5)
+* Saat giliran pasien tiba tetapi ia belum hadir, pasien digeser 2 posisi ke bawah
+  (contoh: 1, 2, 3, 4, 5 dan pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 * Pasien yang sudah digeser maks_geser kali dan tetap belum hadir dibatalkan.
 """
 
-from datetime import datetime
 
-Nama_Pasien = ""
-NIK = ""
-Nomor_Telepon = ""
+class Pasien:
+    def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
+        self.no_registrasi = no_registrasi
+        self.nama = nama
+        self.nik = nik
+        self.telepon = telepon
+        self.tanggal = tanggal
+        self.sesi = sesi
+        self.durasi = durasi
+        self.status_hadir = False
+        self.status_pemeriksaan = "Menunggu"
 
-class Pasien: 
-  def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
-    self.no_registrasi = no_registrasi
-    self.nama = nama
-    self.nik = nik
-    self.telepon = telepon
-    self.tanggal = tanggal
-    self.sesi = sesi
-    self.durasi = durasi
-    self.status_hadir = False
-    self.status_pemeriksaan = "Menunggu"
 
 class Klinik:
     def __init__(self):
-      self.daftar_pasien = {}
-      self.daftar_antrean = []
-      self.nomor_berikutnya = 1
-      self.pasien_sudah_digeser = set()
-      self.rata_durasi = 15
+        self.daftar_pasien = {}
+        self.daftar_antrean = []
+        self.nomor_berikutnya = 1
+        self.pasien_sudah_digeser = set()
+        self.rata_durasi = 15
+
+    # ---------- VALIDASI ----------
+    def input_nama(self):
+        while True:
+            nama = input("Nama pasien       : ")
+            if not nama.replace(" ", "").isalpha():
+                print("Nama hanya boleh huruf dan spasi!")
+            elif not nama.istitle():
+                print("Nama harus diawali huruf besar!")
+            else:
+                return nama
+
+    def input_nik(self):
+        while True:
+            nik = input("NIK               : ")
+            if not nik.isdigit():
+                print("NIK harus berupa angka!")
+            elif len(nik) != 16:
+                print("NIK harus terdiri dari 16 digit!")
+            else:
+                return nik
+
+    def input_telepon(self):
+        while True:
+            telepon = input("Nomor telepon     : ")
+            if not telepon.isdigit():
+                print("Nomor telepon harus berupa angka!")
+            elif len(telepon) < 11 or len(telepon) > 13:
+                print("Nomor telepon harus 11-13 digit!")
+            else:
+                return telepon
+
+    def input_tidak_kosong(self, prompt):
+        while True:
+            teks = input(prompt)
+            if teks.strip() == "":
+                print("Tidak boleh kosong!")
+            else:
+                return teks
 
     # 1. Pendaftaran awal pasien
     def registrasi(self):
         print("\n=== PENDAFTARAN PASIEN ===")
 
-        nama = input("Nama pasien       : ")
-        nik = input("NIK               : ")
-        telepon = input("Nomor telepon     : ")
-        tanggal = input("Tanggal periksa   : ")
-        sesi = input("Sesi pemeriksaan  : ")
+        nama = self.input_nama()
+        nik = self.input_nik()
+        telepon = self.input_telepon()
+        tanggal = self.input_tidak_kosong("Tanggal periksa   : ")
+        sesi = self.input_tidak_kosong("Sesi pemeriksaan  : ")
 
         no_reg = self.nomor_berikutnya
-        pasien = Pasien(
-            no_reg, nama, nik, telepon,
-            tanggal, sesi, self.rata_durasi
-        )
+        pasien = Pasien(no_reg, nama, nik, telepon, tanggal, sesi, self.rata_durasi)
 
         self.daftar_pasien[no_reg] = pasien
         self.daftar_antrean.append(no_reg)
-
         self.nomor_berikutnya += 1
 
         print("\nRegistrasi berhasil!")
@@ -99,16 +130,9 @@ class Klinik:
                     and pasien.status_pemeriksaan == "Menunggu"):
 
                 posisi = self.daftar_antrean.index(no_reg)
-
                 self.daftar_antrean.pop(posisi)
-
-                posisi_baru = min(
-                    posisi + 2,
-                    len(self.daftar_antrean)
-                )
-
+                posisi_baru = min(posisi + 2, len(self.daftar_antrean))
                 self.daftar_antrean.insert(posisi_baru, no_reg)
-
                 self.pasien_sudah_digeser.add(no_reg)
 
     # 4. Menampilkan daftar antrean
@@ -121,19 +145,10 @@ class Klinik:
 
         self.perbarui_antrean()
 
-        for posisi, no_reg in enumerate(
-            self.daftar_antrean, start=1
-        ):
+        for posisi, no_reg in enumerate(self.daftar_antrean, start=1):
             pasien = self.daftar_pasien[no_reg]
-
-            status = (
-                "Hadir" if pasien.status_hadir
-                else "Belum Hadir"
-            )
-
-            estimasi = (
-                (posisi - 1) * self.rata_durasi
-            )
+            status = "Hadir" if pasien.status_hadir else "Belum Hadir"
+            estimasi = (posisi - 1) * self.rata_durasi
 
             print(
                 f"Posisi {posisi} | "
@@ -191,7 +206,6 @@ class Klinik:
                 return
 
             pasien.status_pemeriksaan = "Selesai"
-
             print("Pemeriksaan", pasien.nama, "selesai.")
 
         except ValueError:
@@ -228,10 +242,9 @@ klinik = Klinik()
 
 while True:
     print("\n================================")
-    print("   KLINIK RUMAH SEHAT KELUARGA")
-    print("       SISTEM ANTREAN")
+    print("         SISTEM ANTREAN")
+    print("        HOSPITAL FAMILY")
     print("================================")
-  
     print("1. Pendaftaran Awal")
     print("2. Daftar Ulang (Konfirmasi)")
     print("3. Lihat Daftar Antrean")
@@ -241,68 +254,21 @@ while True:
     print("7. Keluar")
 
     pilihan_menu = input("\nPilih menu (1-7): ")
-    if not (pilihan_menu,isnumeric()):
-      print ("Masukkan angka: )
-      continue
 
     if pilihan_menu == "1":
         klinik.registrasi()
-
     elif pilihan_menu == "2":
         klinik.daftar_ulang()
-
     elif pilihan_menu == "3":
         klinik.tampilkan_antrean()
-
     elif pilihan_menu == "4":
         klinik.panggil_pasien()
-
     elif pilihan_menu == "5":
         klinik.selesai_periksa()
-
     elif pilihan_menu == "6":
         klinik.cari_pasien()
-
     elif pilihan_menu == "7":
         print("Terima kasih telah menggunakan sistem antrean!")
         break
-
     else:
         print("Pilihan tidak valid. Silakan coba lagi.")
-
-# VALIDASI
-def validasi_data_pasien (nama, NIK, telepon):
-    nama = nama.strip()
-
-#insert data
-match pilihan_menu:
-  case "1":
-    while True:
-      nama_input = input ("Masukkan nama lengkap anda: ")
-        continue
-      if not name_input.replace (" ", "").isalpha():
-         continue
-      if not name_input.strip().istitle():
-         continue
-      Nama_Pasien = name_input
-      break
-      
-    while True:
-      NIK_input = input ("Masukkan NIK anda sesuai KTP: )
-        continue
-      if not NIK_input.isnumeric().int(NIK_input):
-        continue
-      if not (NIK_input > 15:)
-        continue
-      NIK = NIK_input
-      break
-      
-    while True:
-      telepon_input = input ("Masukkan nomor telepon aktif: )
-        continue
-        if not len (telepon_input) >= 11 and len (telepon_input) <= 13
-      Nomor_Telepon = telepon_input
-      break
-
-  case "2":
-                   
