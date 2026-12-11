@@ -9,7 +9,7 @@ Ide Utama:
   (contoh: 1, 2, 3, 4, 5 dan pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 * Pasien yang sudah digeser maks_geser kali dan tetap belum hadir dibatalkan.
 """
-
+import datetime
 
 class Pasien:
     def __init__(self, no_registrasi, nama, nik, telepon, tanggal, sesi, durasi):
@@ -31,6 +31,11 @@ class Klinik:
         self.nomor_berikutnya = 1
         self.pasien_sudah_digeser = set()
         self.rata_durasi = 15
+        self.daftar_sesi = {
+            "1": "Pagi (08.00-11.59)",
+            "2": "Siang (12.00-15.59)",
+            "3": "Sore (16.00-19.59)",
+        }
 
     # ---------- VALIDASI ----------
     def input_nama(self):
@@ -63,7 +68,32 @@ class Klinik:
             elif len(telepon) < 9 or len(telepon) > 12:
                 print("Nomor telepon harus 9-12 digit (setelah +62)!")
             else:
-                return telepon
+                return "+62" + telepon
+              
+    def input_tanggal(self):
+        while True:
+            teks = input("Tanggal periksa   (DD-MM-YYYY): ")
+            try:
+                tanggal = datetime.datetime.strptime(teks.strip(), "%d-%m-%Y").date()
+            except ValueError:
+                print("Format tanggal salah! Gunakan DD-MM-YYYY, contoh 21-12-2026")
+                continue
+
+            if tanggal < datetime.date.today():
+                print("Tanggal periksa tidak boleh sebelum hari ini!")
+            else:
+                return tanggal.strftime("%d-%m-%Y")
+
+    def input_sesi(self):
+        print("Pilih sesi pemeriksaan:")
+        for kode in self.daftar_sesi:
+            print(f"  {kode}. {self.daftar_sesi[kode]}")
+
+        while True:
+            pilihan = input("Sesi (1-3)        : ").strip()
+            if pilihan in self.daftar_sesi:
+                return self.daftar_sesi[pilihan]
+            print("Pilihan sesi tidak valid! Pilih 1, 2, atau 3.")
 
     def input_tidak_kosong(self, prompt):
         while True:
@@ -80,9 +110,9 @@ class Klinik:
         nama = self.input_nama()
         nik = self.input_nik()
         telepon = self.input_telepon()
-        tanggal = self.input_tidak_kosong("Tanggal periksa   : ")
-        sesi = self.input_tidak_kosong("Sesi pemeriksaan  : ")
-
+        tanggal = self.input_tanggal()
+        sesi = self.input_sesi()
+      
         no_reg = self.nomor_berikutnya
         pasien = Pasien(no_reg, nama, nik, telepon, tanggal, sesi, self.rata_durasi)
 
@@ -274,3 +304,5 @@ while True:
         break
     else:
         print("Pilihan tidak valid. Silakan coba lagi.")
+      
+    input("\nTekan Enter untuk lanjut...")
