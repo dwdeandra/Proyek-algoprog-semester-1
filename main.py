@@ -55,11 +55,13 @@ class Klinik:
 
     def input_telepon(self):
         while True:
-            telepon = input("Nomor telepon     : ")
+            telepon = input("Nomor telepon     : +62")
             if not telepon.isdigit():
                 print("Nomor telepon harus berupa angka!")
-            elif len(telepon) < 11 or len(telepon) > 13:
-                print("Nomor telepon harus 11-13 digit!")
+            elif not telepon.startswith("8"):
+                print("Nomor telepon harus diawali angka 8 (tanpa 0), contoh: 81234567890")
+            elif len(telepon) < 9 or len(telepon) > 12:
+                print("Nomor telepon harus 9-12 digit (setelah +62)!")
             else:
                 return telepon
 
