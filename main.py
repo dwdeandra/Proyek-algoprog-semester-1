@@ -266,7 +266,7 @@ class Klinik:
 
                 print(
                     f"Posisi {posisi} | "
-                    f"Registrasi {no_reg} | "
+                    f"Registrasi {posisi} | "
                     f"{pasien.nama} | "
                     f"{status} | "
                     f"Estimasi: {estimasi} menit"
