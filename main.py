@@ -5,8 +5,6 @@ Final Project Algorithm and Programming - Kelompok 6
 Ide Utama:
 * Nomor REGISTRASI menentukan urutan pemeriksaan.
 * DAFTAR ULANG (daful) hanya KONFIRMASI KEHADIRAN, tidak menerbitkan nomor baru.
-* Saat giliran pasien tiba tetapi ia belum hadir, pasien digeser 2 posisi ke bawah
-(contoh: 1, 2, 3, 4, 5 dan pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 * Antrean dipisah per TANGGAL dan SESI. Pasien beda tanggal / beda sesi
 tidak saling menunggu.
 """
