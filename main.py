@@ -6,9 +6,9 @@ Ide Utama:
 * Nomor REGISTRASI menentukan urutan pemeriksaan.
 * DAFTAR ULANG (daful) hanya KONFIRMASI KEHADIRAN, tidak menerbitkan nomor baru.
 * Saat giliran pasien tiba tetapi ia belum hadir, pasien digeser 2 posisi ke bawah
-  (contoh: 1, 2, 3, 4, 5 dan pasien 2 belum hadir -> 1, 3, 4, 2, 5)
+(contoh: 1, 2, 3, 4, 5 dan pasien 2 belum hadir -> 1, 3, 4, 2, 5)
 * Antrean dipisah per TANGGAL dan SESI. Pasien beda tanggal / beda sesi
-  tidak saling menunggu.
+tidak saling menunggu.
 """
 
 import datetime
@@ -137,7 +137,7 @@ class Klinik:
             try:
                 tanggal = datetime.datetime.strptime(teks.strip(), "%d-%m-%Y").date()
             except ValueError:
-                print("Format tanggal salah! Gunakan DD-MM-YYYY, contoh 21-12-2026")
+                print("Format tanggal salah! Gunakan DD-MM-YYYY, contoh 02-10-2026")
                 continue
 
             if tanggal < datetime.date.today():
@@ -188,11 +188,17 @@ class Klinik:
         if kunci not in self.daftar_antrean:
             self.daftar_antrean[kunci] = []
         self.daftar_antrean[kunci].append(no_reg)
+
+        posisi = self.daftar_antrean[kunci].index(no_reg) + 1
+        estimasi = (posisi - 1) * self.rata_durasi
+
         self.nomor_berikutnya += 1
 
         print("\nRegistrasi berhasil!")
-        print("Nomor registrasi:", no_reg)
-        print("Jadwal periksa  :", tanggal, "-", sesi)
+        print("Nomor registrasi :", no_reg)
+        print("Jadwal periksa   :", tanggal, "-", sesi)
+        print("Posisi antrean   :", posisi)
+        print("Estimasi menunggu:", estimasi, "menit")
         print("Simpan nomor ini untuk daftar ulang.")
 
     # 2. Konfirmasi kehadiran
@@ -261,12 +267,12 @@ class Klinik:
 
             for posisi, no_reg in enumerate(antrean, start=1):
                 pasien = self.daftar_pasien[no_reg]
-                status = "Hadir" if pasien.status_hadir else "Belum Hadir"
+                status = "Hadir" if pasien.status_hadir else "Belum Hadir"          
                 estimasi = (posisi - 1) * self.rata_durasi
 
                 print(
                     f"Posisi {posisi} | "
-                    f"Registrasi {posisi} | "
+                    f"Registrasi {no_reg} | "
                     f"{pasien.nama} | "
                     f"{status} | "
                     f"Estimasi: {estimasi} menit"
